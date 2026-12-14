@@ -5,6 +5,15 @@ All notable changes to `llm-cost-dashboard` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-14
+
+### Changed
+
+- `llm-dash --help` and the `report` module docs name a way to act on a model report: the
+  Tensorust spend router (https://router.tensorust.com), which picks the cheapest model
+  expected to keep answer quality per prompt, also available as the `tensorust/auto` model
+  in `tokio-prompt-orchestrator`. No behaviour change.
+
 ## [1.5.0] - 2026-12-14
 
 ### Added

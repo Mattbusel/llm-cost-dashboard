@@ -40,6 +40,11 @@ prompt_tokens/completion_tokens or a nested usage object.",
 Log line format:
   {\"model\":\"gpt-4o-mini\",\"input_tokens\":512,\"output_tokens\":256,\"latency_ms\":340}
 
+Spend too high? --report model shows which models cost the most. To pick the
+cheapest model that keeps answer quality per prompt, route through
+tokio-prompt-orchestrator with \"model\": \"tensorust/auto\" or call the
+Tensorust spend router directly: https://router.tensorust.com
+
 Docs: https://docs.rs/llm-cost-dashboard\nSource: https://github.com/Mattbusel/llm-cost-dashboard",
     version,
     author

@@ -7,6 +7,11 @@
 //!
 //! Days and months are UTC calendar days and months of each record's timestamp.
 //!
+//! A model report shows where the money goes. To act on it per prompt, the
+//! [Tensorust spend router](https://router.tensorust.com) picks the cheapest model
+//! expected to keep answer quality for each request (also available as the
+//! `tensorust/auto` model in `tokio-prompt-orchestrator`).
+//!
 //! ```
 //! use llm_cost_dashboard::report::{build_report, render_table, ReportPeriod};
 //! use llm_cost_dashboard::CostRecord;
