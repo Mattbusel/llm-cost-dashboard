@@ -70,6 +70,7 @@ pub mod prediction;
 pub mod quota;
 pub mod recommendations;
 pub mod replay;
+pub mod report;
 pub mod scheduler;
 pub mod session;
 pub mod sla;

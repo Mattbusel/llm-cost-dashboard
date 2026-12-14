@@ -1,6 +1,6 @@
 [package]
 name = "llm-cost-dashboard"
-version = "1.4.2"
+version = "1.5.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Your provider's billing page is late and does not know which agent spent it. Price every LLM call from your own logs, Claude Code transcripts or OpenAI usage exports (llm-prices table, caching, Batch API): spend, budgets, forecast, Prometheus."

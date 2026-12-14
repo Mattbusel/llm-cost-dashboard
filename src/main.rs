@@ -34,11 +34,13 @@ prompt_tokens/completion_tokens or a nested usage object.",
   llm-dash --log-file requests.ndjson --diff 2026-09-01 2026-09-02
   llm-dash --claude-code --forecast                what Claude Code would cost on the API
   llm-dash --openai-usage-csv usage.csv --compare  price an OpenAI usage export
+  llm-dash --claude-code --report daily            Claude Code spend per day (or monthly,
+                                                   session, model; add --json)
 
 Log line format:
   {\"model\":\"gpt-4o-mini\",\"input_tokens\":512,\"output_tokens\":256,\"latency_ms\":340}
 
-Docs: https://gitlab.com/mattbusel/llm-cost-dashboard",
+Docs: https://docs.rs/llm-cost-dashboard\nSource: https://github.com/Mattbusel/llm-cost-dashboard",
     version,
     author
 )]
@@ -154,6 +156,29 @@ struct Cli {
     #[arg(long, value_name = "SESSION_NAME")]
     session: Option<String>,
 
+    /// Print a spend report and exit (no TUI): daily, monthly, session or model.
+    ///
+    /// One row per UTC day, UTC month, session id or model, with requests,
+    /// input, output, cache-read and cache-write tokens and the cost in USD,
+    /// then a total row. Combine with --claude-code, --log-file or
+    /// --openai-usage-csv; add --json for machine-readable output.
+    ///
+    /// Example: `llm-dash --claude-code --report daily --since 2026-12-01`
+    #[arg(long, value_name = "PERIOD")]
+    report: Option<llm_cost_dashboard::report::ReportPeriod>,
+
+    /// With --report: only count records on or after this UTC date (YYYY-MM-DD).
+    #[arg(long, value_name = "DATE", requires = "report")]
+    since: Option<chrono::NaiveDate>,
+
+    /// With --report: only count records on or before this UTC date (YYYY-MM-DD).
+    #[arg(long, value_name = "DATE", requires = "report")]
+    until: Option<chrono::NaiveDate>,
+
+    /// With --report: print the report as JSON instead of a table.
+    #[arg(long, requires = "report")]
+    json: bool,
+
     /// Show multi-provider cost comparison: rank all models by monthly cost for the
     /// given workload and exit (no TUI).
     ///
@@ -253,6 +278,7 @@ fn main() {
         && !cli.compare
         && !cli.forecast
         && !cli.anomaly
+        && cli.report.is_none()
         && cli.diff.is_none();
     let default_filter = if runs_tui { "off" } else { "warn" };
     tracing_subscriber::fmt()
@@ -520,6 +546,24 @@ fn main() {
                 std::process::exit(1);
             }
         }
+    }
+
+    // Handle --report: print a daily / monthly / session / model table and exit.
+    if let Some(period) = cli.report {
+        use llm_cost_dashboard::report::{build_report, render_table};
+        let report = build_report(app.ledger.records(), period, cli.since, cli.until);
+        if cli.json {
+            match serde_json::to_string_pretty(&report) {
+                Ok(s) => println!("{s}"),
+                Err(e) => {
+                    eprintln!("Error serialising report: {e}");
+                    std::process::exit(1);
+                }
+            }
+        } else {
+            print!("{}", render_table(&report));
+        }
+        return;
     }
 
     // Handle --compare: print multi-provider cost comparison and exit.
