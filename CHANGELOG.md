@@ -5,6 +5,14 @@ All notable changes to `llm-cost-dashboard` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.2] - 2026-12-14
+
+### Changed
+
+- `llm-dash --help`, the `report` module docs and docs/DETAILS.md link straight to a
+  self-serve Tensorust spend router key (https://router.tensorust.com/api/checkout?plan=pro&channel=llm-cost-dashboard); the key is shown as soon as checkout
+  completes. No behaviour change.
+
 ## [1.5.1] - 2026-12-14
 
 ### Changed

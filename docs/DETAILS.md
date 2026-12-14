@@ -258,6 +258,8 @@ llm-dash --demo --export-csv costs.csv        # or --export-json costs.json
 llm-dash --demo --export markdown             # csv | json | jsonl | markdown, to --out FILE or stdout
 ```
 
+A `--report model` table shows which models cost the most. To act on it per prompt, the [Tensorust spend router](https://router.tensorust.com) picks the cheapest model expected to keep answer quality for each request (also the `tensorust/auto` model in `tokio-prompt-orchestrator`). Keys: [subscribe](https://router.tensorust.com/api/checkout?plan=pro&channel=llm-cost-dashboard); the key is shown as soon as checkout completes.
+
 ```bash
 llm-dash --demo --forecast                    # projection of the next hour, day, week and month (damped Holt smoothing)
 llm-dash --log-file requests.ndjson --diff 2026-09-01 2026-09-02   # Markdown diff between two date prefixes

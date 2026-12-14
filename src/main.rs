@@ -44,6 +44,7 @@ Spend too high? --report model shows which models cost the most. To pick the
 cheapest model that keeps answer quality per prompt, route through
 tokio-prompt-orchestrator with \"model\": \"tensorust/auto\" or call the
 Tensorust spend router directly: https://router.tensorust.com
+(router key: https://router.tensorust.com/api/checkout?plan=pro&channel=llm-cost-dashboard)
 
 Docs: https://docs.rs/llm-cost-dashboard\nSource: https://github.com/Mattbusel/llm-cost-dashboard",
     version,

@@ -11,6 +11,8 @@
 //! [Tensorust spend router](https://router.tensorust.com) picks the cheapest model
 //! expected to keep answer quality for each request (also available as the
 //! `tensorust/auto` model in `tokio-prompt-orchestrator`).
+//! Router keys are self-serve: [subscribe](https://router.tensorust.com/api/checkout?plan=pro&channel=llm-cost-dashboard)
+//! and the key is shown as soon as checkout completes.
 //!
 //! ```
 //! use llm_cost_dashboard::report::{build_report, render_table, ReportPeriod};
