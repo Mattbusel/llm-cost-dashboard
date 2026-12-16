@@ -5,6 +5,10 @@ All notable changes to `llm-cost-dashboard` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Docs: new project site at https://mattbusel.github.io/llm-cost-dashboard/ ("Know what your agents spent before the invoice does."), with install box, linked proof numbers and structured data; new social preview card.
+
 ## [1.5.2] - 2026-12-14
 
 ### Changed
